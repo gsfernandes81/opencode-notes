@@ -82,11 +82,18 @@ export function NotesSidebar(props: { ctx: Context; sessionID: string }) {
             <Show when={view().lines.length > 0} fallback={<text attributes={DIM}>No notes yet</text>}>
               <box flexDirection="column">
                 <For each={view().lines}>
-                  {(line) => (
-                    <text wrapMode={previewWrap ? "word" : "none"} truncate={!previewWrap}>
-                      {line.length > 0 ? line : " "}
-                    </text>
-                  )}
+                  {(line) => {
+                    const text = line.length > 0 ? line : " "
+                    return previewWrap ? (
+                      <text width="100%" wrapMode="word">
+                        {text}
+                      </text>
+                    ) : (
+                      <text wrapMode="none" truncate>
+                        {text}
+                      </text>
+                    )
+                  }}
                 </For>
                 <Show when={view().truncated}>
                   <text attributes={DIM}>…</text>
