@@ -49,7 +49,7 @@ Requires **OpenCode V2**. The plugin is TUI-only; the server part is an intentio
 
 The session sidebar shows a collapsible **Notes** section with a read-only preview (first 20 lines). When it is collapsed and the session has no note, the header reads `No notes yet`. Select text normally in the terminal to copy it.
 
-By default, long preview lines are truncated. To wrap them instead, enable `previewWrap` (defaults to `false`):
+By default, long preview lines are truncated. To wrap them instead, enable `previewWrap` (defaults to `false`) in the TUI settings file `~/.config/opencode/cli.json`:
 
 ```jsonc
 {
