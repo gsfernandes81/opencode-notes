@@ -45,6 +45,7 @@ function dialogBodyHeight(height: number): number {
 
 export function NotesSidebar(props: { ctx: Context; sessionID: string }) {
   const store = sessionNotes(props.ctx, props.sessionID)
+  const previewWrap = props.ctx.options?.previewWrap === true
   const [state, setState] = props.ctx.storage.memory(PLUGIN_ID, { initial: { expanded: false } })
   const toggle = () =>
     setState((draft) => {
@@ -82,7 +83,7 @@ export function NotesSidebar(props: { ctx: Context; sessionID: string }) {
               <box flexDirection="column">
                 <For each={view().lines}>
                   {(line) => (
-                    <text wrapMode="none" truncate>
+                    <text wrapMode={previewWrap ? "word" : "none"} truncate={!previewWrap}>
                       {line.length > 0 ? line : " "}
                     </text>
                   )}
